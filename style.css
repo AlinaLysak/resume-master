@@ -1,0 +1,151 @@
+:root {
+    --primary: #4a90e2;
+    --secondary: #2c3e50;
+    --accent: #27ae60;
+    --bg: #f4f7f9;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    margin: 0;
+    background: var(--bg);
+    color: var(--secondary);
+}
+
+header {
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.container { max-width: 1100px; margin: auto; padding: 20px; }
+
+.btn {
+    background: var(--primary);
+    color: white;
+    padding: 14px 28px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    opacity: 0.9;
+}
+
+.grid {
+    display: flex;
+    gap: 25px;
+    margin-top: -60px; /* Немного опустили, чтобы не перекрывать заголовок секции */
+    position: relative; /* Добавили позиционирование */
+    z-index: 10;
+}
+
+/* Уменьшаем иконки и добавляем воздуха в карточки */
+.card {
+    flex: 1;
+    padding: 40px 25px; /* Больше отступов внутри */
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03); /* Мягкая, едва заметная тень */
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid #f0f4f8;
+}
+
+/* Стили для самих иконок (теперь они аккуратные) */
+.card-icon {
+    font-size: 32px; /* Уменьшили размер */
+    margin-bottom: 20px;
+    display: inline-block;
+    background: #f8fafc;
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.card:hover .card-icon {
+    background: var(--primary);
+    color: white;
+    transform: rotate(10deg);
+}
+
+/* Добавляем "воздуха" в заголовки */
+h2 {
+    letter-spacing: -0.5px;
+    font-weight: 700;
+    margin-bottom: 100px; /* Еще больше места для карточек */
+}
+
+/* Элегантная рабочая область */
+.workspace {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px); /* Эффект матового стекла */
+    padding: 50px;
+    border-radius: 24px;
+    margin-top: 60px;
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+/* Исправляем наложение заголовков */
+h2 {
+    position: relative;
+    margin-bottom: 80px; /* Даем место карточкам снизу */
+    text-align: center;
+}
+
+.workspace {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    margin-top: 50px;
+    border: 1px solid #e1e8ed;
+}
+
+.upload-area {
+    border: 2px dashed #cbd5e0;
+    padding: 50px;
+    text-align: center;
+    border-radius: 12px;
+    background: #fafbfc;
+    transition: 0.3s;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-top: 15px;
+    box-sizing: border-box;
+    font-size: 14px;
+    resize: none;
+}
+
+.badge {
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+footer {
+    margin-top: 60px;
+    padding: 40px;
+    text-align: center;
+    border-top: 1px solid #dee2e6;
+    color: #718096;
+}

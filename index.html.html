@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мастер Резюме | AI-сервис для студентов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <span class="badge">Грантовый проект «Студенческий стартап»</span>
+    <h1 style="font-size: 3.5em; margin: 15px 0; letter-spacing: -1px;">Мастер Резюме</h1>
+    <p style="font-size: 1.25em; opacity: 0.9; max-width: 700px; margin: auto;">Интеллектуальная система адаптации карьерного профиля под требования работодателя на базе ИИ</p>
+    <a href="#workspace" class="btn" style="background: white; color: #b21f1f; margin-top: 30px; padding: 18px 40px;">Начать работу ✨</a>
+</header>
+
+<div class="container">
+    <!-- Секция "Как это работает" с исправленными отступами -->
+    <div style="padding: 100px 0 60px; text-align: center;">
+        <h2 style="margin-bottom: 80px; font-size: 2.2em;">Три простых шага к офферу</h2>
+        <div class="grid">
+            <div class="card">
+                <div style="font-size: 50px; margin-bottom: 15px;">📁</div>
+                <h3 style="color: #2c3e50;">1. Загрузка</h3>
+                <p style="color: #718096;">Загрузите свое базовое резюме в формате PDF или DOCX</p>
+            </div>
+            <div class="card">
+                <div style="font-size: 50px; margin-bottom: 15px;">🔍</div>
+                <h3 style="color: #2c3e50;">2. Анализ</h3>
+                <p style="color: #718096;">ИИ мгновенно выделит ключевые навыки из текста вакансии</p>
+            </div>
+            <div class="card">
+                <div style="font-size: 50px; margin-bottom: 15px;">🚀</div>
+                <h3 style="color: #2c3e50;">3. Результат</h3>
+                <p style="color: #718096;">Получите идеальный отклик, готовый к отправке HR-менеджеру</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Рабочая область (Интерфейс) -->
+    <div id="workspace" class="workspace">
+        <h2 style="margin-bottom: 40px;">Рабочее пространство</h2>
+
+        <!-- Индикатор прогресса -->
+        <div style="margin-bottom: 10px; display: flex; justify-content: space-between; font-size: 13px; color: #4a90e2; font-weight: 600;">
+            <span>Шаг 1: Загрузка данных</span>
+            <span style="color: #cbd5e0;">Шаг 2: ИИ-генерация</span>
+            <span style="color: #cbd5e0;">Шаг 3: Готовый файл</span>
+        </div>
+        <div style="width: 100%; height: 10px; background: #edf2f7; border-radius: 5px; margin-bottom: 40px; overflow: hidden;">
+            <div style="width: 35%; height: 100%; background: linear-gradient(90deg, #4a90e2, #27ae60); border-radius: 5px;"></div>
+        </div>
+
+        <div class="upload-area">
+            <p style="font-size: 20px; color: #2d3748;">📂 <strong>Перетащите ваше резюме сюда</strong></p>
+            <p style="color: #a0aec0; margin-bottom: 25px;">Поддерживаются форматы PDF, DOCX, TXT</p>
+            <button class="btn">Выбрать файл на диске</button>
+        </div>
+
+        <div style="margin-top: 40px;">
+            <label style="font-size: 18px; color: #2d3748;"><strong>Вставьте текст вакансии:</strong></label>
+            <textarea placeholder="Скопируйте описание вакансии с любого сайта (HH.ru, SuperJob, LinkedIn)..."></textarea>
+            <div style="text-align: right; margin-top: 25px;">
+                <button class="btn" style="background: #27ae60; font-size: 18px; padding: 15px 45px;" onclick="alert('Анализ запущен! ИИ формирует ваше идеальное резюме...')">Сгенерировать отклик ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Секция "Пример результата" (Добавил для красоты) -->
+    <div style="margin-top: 80px; padding: 40px; background: #eef6ff; border-radius: 20px; border: 1px dashed #4a90e2;">
+        <h3 style="text-align: center; color: #4a90e2;">Пример работы AI-модуля:</h3>
+        <div style="background: white; padding: 20px; border-radius: 10px; font-size: 14px; color: #4a5568; font-style: italic;">
+            "На основе вашего опыта и требований вакансии 'Junior Аналитик', ИИ добавил ключевые навыки: SQL, Python (Pandas), визуализация в Tableau. Сопроводительное письмо сформировано с упором на ваши учебные проекты..."
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p><strong>Лысак Алина Максимовна</strong> — Автор и руководитель проекта<br>
+    Студентка 3 курса КубГТУ. Разработано специально для конкурса «Студенческий стартап».</p>
+</footer>
+
+</body>
+</html>
