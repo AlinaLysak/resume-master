@@ -1,85 +1,1418 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мастер Резюме | AI-сервис для студентов</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мастер Резюме — ИИ-адаптация резюме</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --indigo: #3D3DA8;
+    --indigo-light: #6B6BDB;
+    --indigo-pale: #EEEEFF;
+    --violet: #7C3AED;
+    --violet-light: #A78BFA;
+    --violet-pale: #F5F3FF;
+    --ink: #0F0E1A;
+    --ink-60: rgba(15,14,26,0.60);
+    --ink-30: rgba(15,14,26,0.30);
+    --ink-10: rgba(15,14,26,0.08);
+    --white: #FFFFFF;
+    --off: #F7F6FD;
+    --surface: #F0EFFE;
+    --border: rgba(100,90,200,0.15);
+    --border-strong: rgba(100,90,200,0.30);
+    --green: #0FAC72;
+    --green-pale: #EAFAF3;
+    --amber: #D97706;
+    --amber-pale: #FFFBEB;
+    --red: #DC2626;
+    --red-pale: #FEF2F2;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 32px;
+    --shadow: 0 4px 24px rgba(61,61,168,0.10);
+    --shadow-lg: 0 12px 48px rgba(61,61,168,0.16);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 64px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-size: 18px; font-weight: 800; color: var(--indigo);
+    display: flex; align-items: center; gap: 8px; text-decoration: none;
+  }
+  .nav-logo span { color: var(--violet); }
+  .logo-dot {
+    width: 8px; height: 8px; background: var(--violet);
+    border-radius: 50%; display: inline-block;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 14px; font-weight: 500; color: var(--ink-60);
+    text-decoration: none; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--indigo); }
+  .nav-cta {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .btn-outline {
+    padding: 8px 20px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    border: 1.5px solid var(--border-strong); color: var(--indigo);
+    background: transparent; cursor: pointer; transition: all .2s; font-family: 'Manrope', sans-serif;
+  }
+  .btn-outline:hover { background: var(--indigo-pale); }
+  .btn-primary {
+    padding: 8px 22px; border-radius: 8px; font-size: 14px; font-weight: 700;
+    border: none; color: var(--white);
+    background: linear-gradient(135deg, var(--indigo) 0%, var(--violet) 100%);
+    cursor: pointer; transition: all .2s; font-family: 'Manrope', sans-serif;
+    box-shadow: 0 2px 12px rgba(124,58,237,0.30);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(124,58,237,0.40); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* ── USER MENU ── */
+  .user-menu { position: relative; }
+  .user-btn {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--off); border: 1.5px solid var(--border-strong);
+    border-radius: 100px; padding: 5px 14px 5px 5px;
+    cursor: pointer; transition: all .2s;
+  }
+  .user-btn:hover { border-color: var(--violet); background: var(--violet-pale); }
+  .user-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--indigo), var(--violet));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; color: var(--white);
+    flex-shrink: 0;
+  }
+  .user-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .user-plan {
+    font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 100px;
+    background: linear-gradient(135deg, var(--indigo), var(--violet));
+    color: var(--white);
+  }
+  .user-dropdown {
+    display: none; position: absolute; top: calc(100% + 10px); right: 0;
+    background: var(--white); border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg); padding: 8px;
+    min-width: 220px; box-shadow: var(--shadow-lg); z-index: 200;
+  }
+  .user-dropdown.open { display: block; animation: dropIn .15s ease; }
+  @keyframes dropIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .dd-header {
+    padding: 12px 12px 10px; border-bottom: 1px solid var(--border); margin-bottom: 6px;
+  }
+  .dd-fullname { font-size: 14px; font-weight: 700; }
+  .dd-email { font-size: 12px; color: var(--ink-60); margin-top: 2px; }
+  .dd-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    color: var(--ink); cursor: pointer; transition: background .15s; text-decoration: none;
+    border: none; background: none; width: 100%; font-family: 'Manrope', sans-serif;
+  }
+  .dd-item:hover { background: var(--off); }
+  .dd-item.danger { color: var(--red); }
+  .dd-item.danger:hover { background: var(--red-pale); }
+  .dd-icon { font-size: 16px; width: 20px; text-align: center; }
+  .dd-divider { height: 1px; background: var(--border); margin: 6px 0; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 140px 48px 100px;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 900px 600px at 70% 50%, rgba(124,58,237,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 600px 400px at 20% 80%, rgba(61,61,168,0.06) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.4;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--violet-pale); border: 1px solid rgba(124,58,237,0.20);
+    border-radius: 100px; padding: 4px 14px;
+    font-size: 12px; font-weight: 600; color: var(--violet);
+    margin-bottom: 20px;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; background: var(--violet);
+    border-radius: 50%; animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 700; line-height: 1.15;
+    color: var(--ink); margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--violet);
+  }
+  .hero-sub {
+    font-size: 17px; color: var(--ink-60); line-height: 1.7; margin-bottom: 36px;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 16px; margin-bottom: 48px; }
+  .btn-hero {
+    padding: 14px 32px; border-radius: 12px; font-size: 16px; font-weight: 700;
+    border: none; color: var(--white);
+    background: linear-gradient(135deg, var(--indigo) 0%, var(--violet) 100%);
+    cursor: pointer; transition: all .25s; font-family: 'Manrope', sans-serif;
+    box-shadow: 0 4px 24px rgba(124,58,237,0.35);
+  }
+  .btn-hero:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(124,58,237,0.45); }
+  .btn-link {
+    font-size: 15px; font-weight: 600; color: var(--indigo);
+    background: none; border: none; cursor: pointer; font-family: 'Manrope', sans-serif;
+    display: flex; align-items: center; gap: 6px; text-decoration: none;
+  }
+  .btn-link:hover { gap: 10px; }
+  .hero-stats {
+    display: flex; gap: 32px;
+  }
+  .hero-stat-num {
+    font-size: 28px; font-weight: 800; color: var(--indigo);
+  }
+  .hero-stat-label {
+    font-size: 12px; color: var(--ink-60); font-weight: 500; margin-top: 2px;
+  }
+
+  /* Hero visual card */
+  .hero-visual {
+    position: relative;
+  }
+  .resume-card {
+    background: var(--white);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    box-shadow: var(--shadow-lg);
+    position: relative; overflow: hidden;
+  }
+  .resume-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--indigo), var(--violet));
+  }
+  .rc-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+  }
+  .rc-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--indigo-pale), var(--violet-pale));
+    border: 2px solid var(--border-strong);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--indigo);
+  }
+  .rc-name { font-size: 14px; font-weight: 700; }
+  .rc-role { font-size: 11px; color: var(--ink-60); font-weight: 500; }
+  .ats-score {
+    margin-left: auto; text-align: center;
+  }
+  .ats-num {
+    font-size: 22px; font-weight: 800;
+    background: linear-gradient(135deg, var(--indigo), var(--violet));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .ats-label { font-size: 10px; color: var(--ink-60); font-weight: 600; }
+  .rc-section { margin-bottom: 16px; }
+  .rc-section-title {
+    font-size: 9px; font-weight: 700; letter-spacing: .08em;
+    color: var(--ink-30); text-transform: uppercase; margin-bottom: 8px;
+  }
+  .kw-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kw-tag {
+    font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+  }
+  .kw-match {
+    background: rgba(15,172,114,0.12); color: var(--green);
+    border: 1px solid rgba(15,172,114,0.25);
+  }
+  .kw-new {
+    background: rgba(124,58,237,0.10); color: var(--violet);
+    border: 1px solid rgba(124,58,237,0.22);
+  }
+  .kw-neutral {
+    background: var(--ink-10); color: var(--ink-60);
+    border: 1px solid transparent;
+  }
+  .rc-line {
+    height: 8px; border-radius: 4px; background: var(--ink-10); margin-bottom: 6px;
+  }
+  .rc-line.short { width: 60%; }
+  .rc-line.mid { width: 80%; }
+  .rc-line.full { width: 100%; }
+  .rc-line.accent { background: rgba(124,58,237,0.15); }
+
+  /* Floating badges */
+  .float-badge {
+    position: absolute;
+    background: var(--white);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    box-shadow: var(--shadow);
+    animation: float 4s ease-in-out infinite;
+    white-space: nowrap;
+  }
+  .float-badge.fb1 { top: -20px; right: -30px; animation-delay: 0s; }
+  .float-badge.fb2 { bottom: 40px; left: -40px; animation-delay: 1.5s; }
+  .fb-inner { display: flex; align-items: center; gap: 8px; }
+  .fb-icon { font-size: 18px; }
+  .fb-text { font-size: 12px; font-weight: 700; color: var(--ink); }
+  .fb-sub { font-size: 10px; color: var(--ink-60); font-weight: 500; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ── PROBLEM SECTION ── */
+  .problem {
+    padding: 100px 48px;
+    background: var(--off);
+  }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--violet);
+    background: var(--violet-pale); border-radius: 6px;
+    padding: 4px 12px; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 40px); font-weight: 700;
+    line-height: 1.2; margin-bottom: 48px; max-width: 560px;
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .stat-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 28px;
+    transition: box-shadow .2s;
+  }
+  .stat-card:hover { box-shadow: var(--shadow); }
+  .stat-big {
+    font-size: 48px; font-weight: 800; line-height: 1;
+    background: linear-gradient(135deg, var(--indigo), var(--violet));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .stat-desc { font-size: 14px; color: var(--ink-60); line-height: 1.5; }
+
+  /* ── HOW IT WORKS ── */
+  .how { padding: 100px 48px; }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 64px;
+  }
+  .step-card {
+    position: relative;
+  }
+  .step-num {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--indigo), var(--violet));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 800; color: var(--white);
+    margin-bottom: 16px;
+  }
+  .step-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .step-desc { font-size: 14px; color: var(--ink-60); line-height: 1.7; }
+  .step-arrow {
+    position: absolute; right: -28px; top: 12px;
+    color: var(--border-strong); font-size: 20px;
+  }
+
+  /* ── FEATURES ── */
+  .features { padding: 100px 48px; background: var(--off); }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 64px;
+  }
+  .feat-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 28px;
+    transition: all .2s;
+  }
+  .feat-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .feat-card.accent {
+    background: linear-gradient(135deg, var(--indigo) 0%, var(--violet) 100%);
+    border-color: transparent; color: var(--white);
+    grid-column: span 2;
+  }
+  .feat-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--indigo-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 16px;
+  }
+  .feat-card.accent .feat-icon { background: rgba(255,255,255,0.15); }
+  .feat-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .feat-desc { font-size: 14px; color: var(--ink-60); line-height: 1.6; }
+  .feat-card.accent .feat-desc { color: rgba(255,255,255,0.75); }
+  .feat-card.accent .feat-title { color: var(--white); }
+  .feat-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+
+  /* ── PRICING ── */
+  .pricing { padding: 100px 48px; }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px;
+  }
+  .price-card {
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 32px;
+    transition: all .2s;
+  }
+  .price-card:hover { box-shadow: var(--shadow); }
+  .price-card.popular {
+    border-color: var(--violet); position: relative;
+    box-shadow: 0 0 0 4px rgba(124,58,237,0.08);
+  }
+  .popular-badge {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--violet); color: var(--white);
+    font-size: 11px; font-weight: 700; padding: 4px 16px; border-radius: 100px;
+    white-space: nowrap;
+  }
+  .price-name { font-size: 13px; font-weight: 700; color: var(--ink-60); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+  .price-amount {
+    font-size: 42px; font-weight: 800; line-height: 1; margin-bottom: 4px;
+  }
+  .price-per { font-size: 13px; color: var(--ink-60); margin-bottom: 24px; }
+  .price-features { list-style: none; margin-bottom: 28px; }
+  .price-features li {
+    font-size: 14px; padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .price-features li:last-child { border-bottom: none; }
+  .check { color: var(--green); font-weight: 700; }
+  .cross { color: var(--ink-30); }
+  .btn-card {
+    width: 100%; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: all .2s; font-family: 'Manrope', sans-serif;
+    border: 1.5px solid var(--border-strong); color: var(--indigo); background: transparent;
+  }
+  .btn-card:hover { background: var(--indigo-pale); }
+  .btn-card.primary {
+    background: linear-gradient(135deg, var(--indigo), var(--violet));
+    border-color: transparent; color: var(--white);
+    box-shadow: 0 4px 16px rgba(124,58,237,0.30);
+  }
+  .btn-card.primary:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(124,58,237,0.40); }
+
+  /* ── DASHBOARD PREVIEW ── */
+  .dashboard { padding: 100px 48px; background: var(--off); }
+  .dash-preview {
+    background: var(--white); border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xl); overflow: hidden;
+    box-shadow: var(--shadow-lg); margin-top: 64px;
+  }
+  .dash-topbar {
+    background: var(--ink); padding: 14px 24px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-red { background: #FF5F57; }
+  .dot-amber { background: #FFBD2E; }
+  .dot-green { background: #28C840; }
+  .dash-body {
+    display: grid; grid-template-columns: 280px 1fr 220px;
+    min-height: 560px;
+  }
+  .dash-left {
+    border-right: 1px solid var(--border);
+    padding: 24px;
+    background: var(--off);
+  }
+  .dash-center { padding: 24px; }
+  .dash-right {
+    border-left: 1px solid var(--border);
+    padding: 24px;
+    background: var(--off);
+  }
+  .dash-label {
+    font-size: 10px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink-30); margin-bottom: 14px;
+  }
+  .drop-zone {
+    border: 2px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 24px 16px; text-align: center;
+    margin-bottom: 16px; cursor: pointer; transition: all .2s;
+  }
+  .drop-zone:hover { border-color: var(--violet); background: var(--violet-pale); }
+  .drop-icon { font-size: 28px; margin-bottom: 8px; }
+  .drop-text { font-size: 12px; font-weight: 600; color: var(--ink-60); }
+  .drop-sub { font-size: 11px; color: var(--ink-30); margin-top: 4px; }
+  .dash-input {
+    width: 100%; border: 1px solid var(--border-strong);
+    border-radius: 8px; padding: 10px 12px;
+    font-size: 12px; font-family: 'Manrope', sans-serif;
+    color: var(--ink); background: var(--white); resize: vertical;
+    min-height: 100px;
+  }
+  .dash-input::placeholder { color: var(--ink-30); }
+  .dash-btn {
+    width: 100%; margin-top: 12px; padding: 10px; border-radius: 8px;
+    font-size: 13px; font-weight: 700; border: none;
+    background: linear-gradient(135deg, var(--indigo), var(--violet));
+    color: var(--white); cursor: pointer; font-family: 'Manrope', sans-serif;
+  }
+  /* split editor */
+  .split-view {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; height: 100%;
+  }
+  .editor-pane {
+    background: var(--off); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; overflow-y: auto;
+  }
+  .editor-pane-title {
+    font-size: 11px; font-weight: 700; color: var(--ink-60);
+    text-transform: uppercase; letter-spacing: .06em;
+    margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+  }
+  .ep-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .ep-resume { background: var(--indigo); }
+  .ep-letter { background: var(--violet); }
+  .editor-line {
+    height: 7px; border-radius: 4px; background: var(--ink-10); margin-bottom: 7px;
+  }
+  .editor-line.hl { background: rgba(124,58,237,0.20); }
+  .editor-line.short { width: 55%; }
+  .editor-line.mid { width: 75%; }
+
+  /* export panel */
+  .export-item {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .export-icon {
+    width: 32px; height: 32px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--white);
+  }
+  .export-pdf { background: #E03D3D; }
+  .export-docx { background: var(--indigo); }
+  .export-hh { background: #FF0000; }
+  .export-info { flex: 1; }
+  .export-name { font-size: 12px; font-weight: 700; }
+  .export-size { font-size: 10px; color: var(--ink-60); }
+  .export-down { color: var(--ink-30); font-size: 16px; cursor: pointer; }
+
+  .score-ring {
+    display: flex; flex-direction: column; align-items: center; margin: 16px 0;
+  }
+  svg.ring { transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: var(--ink-10); stroke-width: 8; }
+  .ring-fill { fill: none; stroke: url(#ringGrad); stroke-width: 8; stroke-linecap: round;
+    stroke-dasharray: 188; stroke-dashoffset: 38; transition: stroke-dashoffset .5s; }
+  .ring-num {
+    font-size: 24px; font-weight: 800; color: var(--indigo); margin-top: -8px;
+  }
+  .ring-sub { font-size: 11px; color: var(--ink-60); font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.6);
+    padding: 64px 48px 32px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 40px; margin-bottom: 48px;
+  }
+  .footer-logo {
+    font-size: 18px; font-weight: 800; color: var(--white);
+    margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+  }
+  .footer-logo span { color: var(--violet-light); }
+  .footer-tagline { font-size: 13px; line-height: 1.6; }
+  .footer-col-title { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 16px; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a {
+    font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.10);
+    padding-top: 24px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 12px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(15,14,26,0.7); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: var(--radius-xl);
+    padding: 40px; max-width: 480px; width: 100%; position: relative;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn .25s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--off); border: none; cursor: pointer;
+    font-size: 16px; display: flex; align-items: center; justify-content: center;
+    color: var(--ink-60);
+  }
+  .modal h2 {
+    font-size: 22px; font-weight: 800; margin-bottom: 8px;
+  }
+  .modal p { font-size: 14px; color: var(--ink-60); margin-bottom: 24px; }
+  .modal-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-label { font-size: 12px; font-weight: 700; margin-bottom: 6px; display: block; }
+  .form-input {
+    width: 100%; border: 1.5px solid var(--border-strong);
+    border-radius: 10px; padding: 12px 16px;
+    font-size: 14px; font-family: 'Manrope', sans-serif;
+    color: var(--ink); transition: border-color .2s;
+  }
+  .form-input:focus { outline: none; border-color: var(--violet); }
+  .btn-modal {
+    width: 100%; padding: 14px; border-radius: 12px; font-size: 16px; font-weight: 700;
+    border: none; color: var(--white); cursor: pointer; font-family: 'Manrope', sans-serif;
+    background: linear-gradient(135deg, var(--indigo), var(--violet));
+    box-shadow: 0 4px 20px rgba(124,58,237,0.35); margin-top: 4px;
+  }
+  .btn-modal:hover { transform: translateY(-1px); }
+
+  /* scrolled nav shadow */
+  nav.scrolled { box-shadow: 0 2px 24px rgba(61,61,168,0.12); }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 120px 24px 80px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-visual { display: none; }
+    .problem, .how, .features, .pricing, .dashboard { padding: 80px 24px; }
+    .stats-grid, .steps-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .feat-card.accent { grid-column: span 1; }
+    .dash-body { grid-template-columns: 1fr; }
+    .dash-left, .dash-right { display: none; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+</style>
 </head>
 <body>
 
-<header>
-    <span class="badge">Грантовый проект «Студенческий стартап»</span>
-    <h1 style="font-size: 3.5em; margin: 15px 0; letter-spacing: -1px;">Мастер Резюме</h1>
-    <p style="font-size: 1.25em; opacity: 0.9; max-width: 700px; margin: auto;">Интеллектуальная система адаптации карьерного профиля под требования работодателя на базе ИИ</p>
-    <a href="#workspace" class="btn" style="background: white; color: #b21f1f; margin-top: 30px; padding: 18px 40px;">Начать работу ✨</a>
-</header>
-
-<div class="container">
-    <!-- Секция "Как это работает" с исправленными отступами -->
-    <div style="padding: 100px 0 60px; text-align: center;">
-        <h2 style="margin-bottom: 80px; font-size: 2.2em;">Три простых шага к офферу</h2>
-        <div class="grid">
-            <div class="card">
-                <div style="font-size: 50px; margin-bottom: 15px;">📁</div>
-                <h3 style="color: #2c3e50;">1. Загрузка</h3>
-                <p style="color: #718096;">Загрузите свое базовое резюме в формате PDF или DOCX</p>
-            </div>
-            <div class="card">
-                <div style="font-size: 50px; margin-bottom: 15px;">🔍</div>
-                <h3 style="color: #2c3e50;">2. Анализ</h3>
-                <p style="color: #718096;">ИИ мгновенно выделит ключевые навыки из текста вакансии</p>
-            </div>
-            <div class="card">
-                <div style="font-size: 50px; margin-bottom: 15px;">🚀</div>
-                <h3 style="color: #2c3e50;">3. Результат</h3>
-                <p style="color: #718096;">Получите идеальный отклик, готовый к отправке HR-менеджеру</p>
-            </div>
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">
+    <span class="logo-dot"></span>Мастер<span>Резюме</span>
+  </a>
+  <div class="nav-links">
+    <a href="#how">Как работает</a>
+    <a href="#features">Возможности</a>
+    <a href="#pricing">Тарифы</a>
+    <a href="#dashboard">Демо</a>
+  </div>
+  <div class="nav-cta">
+    <a href="#profile" class="btn-outline" style="text-decoration:none;font-weight:700;">+ Новая адаптация</a>
+    <div class="user-menu" id="userMenu">
+      <div class="user-btn" onclick="toggleDropdown()">
+        <div class="user-avatar">АИ</div>
+        <div class="user-name">Алексей</div>
+        <span class="user-plan">Месяц</span>
+      </div>
+      <div class="user-dropdown" id="userDropdown">
+        <div class="dd-header">
+          <div class="dd-fullname">Алексей Иванов</div>
+          <div class="dd-email">alex.ivanov@mail.ru</div>
         </div>
+        <a href="#profile" class="dd-item" onclick="closeDropdown()"><span class="dd-icon">👤</span> Мой профиль</a>
+        <a href="#dashboard" class="dd-item" onclick="closeDropdown()"><span class="dd-icon">🖥️</span> Рабочий кабинет</a>
+        <a href="#" class="dd-item" onclick="closeDropdown()"><span class="dd-icon">📁</span> Мои документы</a>
+        <a href="#pricing" class="dd-item" onclick="closeDropdown()"><span class="dd-icon">💳</span> Мой тариф</a>
+        <div class="dd-divider"></div>
+        <button class="dd-item danger" onclick="closeDropdown()"><span class="dd-icon">🚪</span> Выйти</button>
+      </div>
     </div>
+  </div>
+</nav>
 
-    <!-- Рабочая область (Интерфейс) -->
-    <div id="workspace" class="workspace">
-        <h2 style="margin-bottom: 40px;">Рабочее пространство</h2>
-
-        <!-- Индикатор прогресса -->
-        <div style="margin-bottom: 10px; display: flex; justify-content: space-between; font-size: 13px; color: #4a90e2; font-weight: 600;">
-            <span>Шаг 1: Загрузка данных</span>
-            <span style="color: #cbd5e0;">Шаг 2: ИИ-генерация</span>
-            <span style="color: #cbd5e0;">Шаг 3: Готовый файл</span>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">✦ ИИ-сервис адаптации резюме</div>
+      <h1>Твоё резюме пройдёт <em>любой</em> ATS-фильтр за&nbsp;2 минуты</h1>
+      <p class="hero-sub">Умный ИИ адаптирует базовое резюме под конкретную вакансию и автоматически создаёт сопроводительное письмо. Специально для студентов и молодых специалистов.</p>
+      <div class="hero-actions">
+        <a href="#dashboard" class="btn-hero" style="text-decoration:none;display:inline-block;">Адаптировать резюме →</a>
+        <a href="#how" class="btn-link">Как это работает ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">90%</div>
+          <div class="hero-stat-label">резюме<br>отсеиваются роботами</div>
         </div>
-        <div style="width: 100%; height: 10px; background: #edf2f7; border-radius: 5px; margin-bottom: 40px; overflow: hidden;">
-            <div style="width: 35%; height: 100%; background: linear-gradient(90deg, #4a90e2, #27ae60); border-radius: 5px;"></div>
+        <div style="width:1px;background:var(--border)"></div>
+        <div>
+          <div class="hero-stat-num">2–3</div>
+          <div class="hero-stat-label">минуты на<br>адаптацию</div>
         </div>
-
-        <div class="upload-area">
-            <p style="font-size: 20px; color: #2d3748;">📂 <strong>Перетащите ваше резюме сюда</strong></p>
-            <p style="color: #a0aec0; margin-bottom: 25px;">Поддерживаются форматы PDF, DOCX, TXT</p>
-            <button class="btn">Выбрать файл на диске</button>
+        <div style="width:1px;background:var(--border)"></div>
+        <div>
+          <div class="hero-stat-num">×3</div>
+          <div class="hero-stat-label">больше<br>приглашений</div>
         </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="float-badge fb1">
+        <div class="fb-inner">
+          <div class="fb-icon">🤖</div>
+          <div>
+            <div class="fb-text">ИИ анализирует вакансию</div>
+            <div class="fb-sub">Семантический парсинг</div>
+          </div>
+        </div>
+      </div>
+      <div class="resume-card">
+        <svg width="0" height="0">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#3D3DA8"/>
+              <stop offset="100%" style="stop-color:#7C3AED"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="rc-header">
+          <div class="rc-avatar">АИ</div>
+          <div>
+            <div class="rc-name">Алексей Иванов</div>
+            <div class="rc-role">Frontend Developer · Junior</div>
+          </div>
+          <div class="ats-score">
+            <div class="ats-num">94%</div>
+            <div class="ats-label">ATS Score</div>
+          </div>
+        </div>
+        <div class="rc-section">
+          <div class="rc-section-title">Ключевые навыки — совпадения с вакансией</div>
+          <div class="kw-row">
+            <span class="kw-tag kw-match">React</span>
+            <span class="kw-tag kw-match">TypeScript</span>
+            <span class="kw-tag kw-new">Next.js ✦</span>
+            <span class="kw-tag kw-match">REST API</span>
+            <span class="kw-tag kw-new">Agile ✦</span>
+            <span class="kw-tag kw-neutral">Git</span>
+            <span class="kw-tag kw-match">Figma</span>
+          </div>
+        </div>
+        <div class="rc-section">
+          <div class="rc-section-title">Опыт — адаптировано под вакансию</div>
+          <div class="rc-line full accent"></div>
+          <div class="rc-line mid"></div>
+          <div class="rc-line short"></div>
+          <div class="rc-line full"></div>
+          <div class="rc-line mid accent"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <span style="font-size:10px;padding:3px 10px;border-radius:5px;background:var(--green-pale);color:var(--green);font-weight:700;">✓ Оптимизировано для HH</span>
+          <span style="font-size:10px;padding:3px 10px;border-radius:5px;background:var(--violet-pale);color:var(--violet);font-weight:700;">✦ +12 ключевых слов</span>
+        </div>
+      </div>
+      <div class="float-badge fb2">
+        <div class="fb-inner">
+          <div class="fb-icon">📄</div>
+          <div>
+            <div class="fb-text">Сопроводительное письмо</div>
+            <div class="fb-sub">Готово через 15 сек</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <div style="margin-top: 40px;">
-            <label style="font-size: 18px; color: #2d3748;"><strong>Вставьте текст вакансии:</strong></label>
-            <textarea placeholder="Скопируйте описание вакансии с любого сайта (HH.ru, SuperJob, LinkedIn)..."></textarea>
-            <div style="text-align: right; margin-top: 25px;">
-                <button class="btn" style="background: #27ae60; font-size: 18px; padding: 15px 45px;" onclick="alert('Анализ запущен! ИИ формирует ваше идеальное резюме...')">Сгенерировать отклик ✨</button>
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="section-inner">
+    <div class="section-tag">Проблема</div>
+    <h2 class="section-title">Почему 90% резюме студентов не доходят до HR-менеджера</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-big">90%</div>
+        <div class="stat-desc">резюме отсеиваются ATS-роботами ещё до того, как их увидит живой человек. Причина — несоответствие ключевых слов</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-big">6 сек</div>
+        <div class="stat-desc">именно столько тратит рекрутер на первое сканирование резюме. Важно попасть в самое начало воронки</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-big">73%</div>
+        <div class="stat-desc">выпускников отправляют одно и то же резюме на все вакансии подряд, что снижает шанс отклика до минимума</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-inner">
+    <div class="section-tag">Как работает</div>
+    <h2 class="section-title">Три шага до идеального резюме</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-title">Загрузи базовое резюме</div>
+        <div class="step-desc">Загрузи своё резюме в формате PDF или DOCX. Наш парсер извлечёт всю информацию и подготовит её для обработки ИИ.</div>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">Вставь ссылку на вакансию</div>
+        <div class="step-desc">Вставь URL с HeadHunter, LinkedIn или текст описания вакансии. ИИ проанализирует требования и выделит приоритетные навыки.</div>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">Получи готовый пакет</div>
+        <div class="step-desc">Адаптированное резюме с ключевыми словами + сопроводительное письмо. Скачай в нужном формате и отправляй работодателю.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-inner">
+    <div class="section-tag">Возможности</div>
+    <h2 class="section-title">Всё что нужно для успешного старта карьеры</h2>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🎯</div>
+        <div class="feat-title">ATS-оптимизация</div>
+        <div class="feat-desc">Семантический анализ вакансии и автоматическая интеграция ключевых слов. Резюме пройдёт фильтры любой ATS-системы.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">✉️</div>
+        <div class="feat-title">Сопроводительное письмо</div>
+        <div class="feat-desc">ИИ создаёт персональное письмо, которое бьёт в «боли» работодателя и выгодно подчёркивает твои учебные проекты.</div>
+      </div>
+      <div class="feat-card accent">
+        <div class="feat-icon" style="font-size:24px;">🧠</div>
+        <div class="feat-title">Контекстное усиление опыта</div>
+        <div class="feat-desc">ИИ не выдумывает опыт — он переформулирует учебные проекты, стажировки и практики как полноценный коммерческий опыт. Жёсткие системные промпты исключают галлюцинации.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📁</div>
+        <div class="feat-title">Облачное хранилище</div>
+        <div class="feat-desc">Интеграция с Яндекс Диском и Mail.ru. Храни дипломы, сертификаты и все версии резюме в одном месте.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">Онлайн-редактор</div>
+        <div class="feat-desc">Двухпанельный редактор с подсвеченными ключевыми словами. Правь любой блок прямо в браузере без лишних инструментов.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-inner">
+    <div class="section-tag">Тарифы</div>
+    <h2 class="section-title">Прозрачные цены без скрытых платежей</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name">Разовый</div>
+        <div class="price-amount">149 ₽</div>
+        <div class="price-per">за один пакет документов</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> 1 адаптация резюме</li>
+          <li><span class="check">✓</span> Сопроводительное письмо</li>
+          <li><span class="check">✓</span> Экспорт PDF + DOCX</li>
+          <li><span class="cross">✗</span> История откликов</li>
+          <li><span class="cross">✗</span> Облачное хранилище</li>
+        </ul>
+        <button class="btn-card" onclick="location.href='#dashboard'">Попробовать</button>
+      </div>
+      <div class="price-card popular">
+        <div class="popular-badge">⭐ Самый популярный</div>
+        <div class="price-name">Недельный</div>
+        <div class="price-amount">490 ₽</div>
+        <div class="price-per">безлимит на 7 дней</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Безлимитные адаптации</li>
+          <li><span class="check">✓</span> Сопроводительные письма</li>
+          <li><span class="check">✓</span> Экспорт PDF + DOCX + HH</li>
+          <li><span class="check">✓</span> История откликов</li>
+          <li><span class="cross">✗</span> Облачное хранилище</li>
+        </ul>
+        <button class="btn-card primary" onclick="location.href='#profile'">Начать за 490 ₽</button>
+      </div>
+      <div class="price-card">
+        <div class="price-name">Месячный</div>
+        <div class="price-amount">990 ₽</div>
+        <div class="price-per">безлимит на 30 дней</div>
+        <ul class="price-features">
+          <li><span class="check">✓</span> Безлимитные адаптации</li>
+          <li><span class="check">✓</span> Сопроводительные письма</li>
+          <li><span class="check">✓</span> Экспорт PDF + DOCX + HH</li>
+          <li><span class="check">✓</span> История откликов</li>
+          <li><span class="check">✓</span> Облачное хранилище</li>
+        </ul>
+        <button class="btn-card" onclick="location.href='#profile'">Выбрать план</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD PREVIEW -->
+<section class="dashboard" id="dashboard">
+  <div class="section-inner">
+    <div class="section-tag">Рабочий кабинет</div>
+    <h2 class="section-title">Интуитивный интерфейс — всё под рукой</h2>
+    <div class="dash-preview">
+      <div class="dash-topbar">
+        <div class="dot dot-red"></div>
+        <div class="dot dot-amber"></div>
+        <div class="dot dot-green"></div>
+        <span style="color:rgba(255,255,255,0.4);font-size:12px;margin-left:12px;">МастерРезюме — Рабочий кабинет</span>
+      </div>
+      <div class="dash-body">
+        <!-- LEFT -->
+        <div class="dash-left">
+          <div class="dash-label">Загрузка документов</div>
+          <div class="drop-zone">
+            <div class="drop-icon">📄</div>
+            <div class="drop-text">Перетащи резюме сюда</div>
+            <div class="drop-sub">PDF или DOCX · до 10 МБ</div>
+          </div>
+          <div class="dash-label" style="margin-top:16px;">Описание вакансии</div>
+          <textarea class="dash-input" placeholder="Вставь ссылку на вакансию с HH.ru или скопируй текст описания..."></textarea>
+          <button class="dash-btn">✦ Адаптировать резюме</button>
+          <div style="margin-top:20px;">
+            <div class="dash-label">ATS-счёт</div>
+            <div class="score-ring">
+              <svg class="ring" width="80" height="80" viewBox="0 0 80 80">
+                <defs>
+                  <linearGradient id="ringGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#3D3DA8"/>
+                    <stop offset="100%" style="stop-color:#7C3AED"/>
+                  </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="40" cy="40" r="30"/>
+                <circle class="ring-fill" cx="40" cy="40" r="30" stroke="url(#ringGrad2)"/>
+              </svg>
+              <div class="ring-num">94%</div>
+              <div class="ring-sub">Отлично</div>
             </div>
+          </div>
         </div>
-    </div>
-
-    <!-- Секция "Пример результата" (Добавил для красоты) -->
-    <div style="margin-top: 80px; padding: 40px; background: #eef6ff; border-radius: 20px; border: 1px dashed #4a90e2;">
-        <h3 style="text-align: center; color: #4a90e2;">Пример работы AI-модуля:</h3>
-        <div style="background: white; padding: 20px; border-radius: 10px; font-size: 14px; color: #4a5568; font-style: italic;">
-            "На основе вашего опыта и требований вакансии 'Junior Аналитик', ИИ добавил ключевые навыки: SQL, Python (Pandas), визуализация в Tableau. Сопроводительное письмо сформировано с упором на ваши учебные проекты..."
+        <!-- CENTER -->
+        <div class="dash-center">
+          <div class="split-view">
+            <div class="editor-pane">
+              <div class="editor-pane-title">
+                <div class="ep-dot ep-resume"></div>
+                Адаптированное резюме
+              </div>
+              <div class="rc-section-title" style="margin-bottom:8px;">Ключевые навыки</div>
+              <div class="kw-row" style="margin-bottom:12px;">
+                <span class="kw-tag kw-match" style="font-size:10px;">React</span>
+                <span class="kw-tag kw-new" style="font-size:10px;">Next.js ✦</span>
+                <span class="kw-tag kw-match" style="font-size:10px;">TypeScript</span>
+                <span class="kw-tag kw-new" style="font-size:10px;">Agile ✦</span>
+              </div>
+              <div class="editor-line full hl"></div>
+              <div class="editor-line mid"></div>
+              <div class="editor-line full"></div>
+              <div class="editor-line short hl"></div>
+              <div class="editor-line full"></div>
+              <div class="editor-line mid hl"></div>
+              <div class="editor-line full"></div>
+              <div class="editor-line short"></div>
+              <div class="editor-line full hl"></div>
+              <div class="editor-line mid"></div>
+              <div class="editor-line full"></div>
+              <div class="editor-line short hl"></div>
+            </div>
+            <div class="editor-pane">
+              <div class="editor-pane-title">
+                <div class="ep-dot ep-letter"></div>
+                Сопроводительное письмо
+              </div>
+              <div class="editor-line full"></div>
+              <div class="editor-line mid"></div>
+              <div class="editor-line full hl"></div>
+              <div class="editor-line full"></div>
+              <div class="editor-line short"></div>
+              <div class="editor-line full"></div>
+              <div class="editor-line mid hl"></div>
+              <div class="editor-line full"></div>
+              <div class="editor-line short"></div>
+              <div class="editor-line full hl"></div>
+              <div class="editor-line full"></div>
+              <div class="editor-line mid"></div>
+              <div class="editor-line full"></div>
+            </div>
+          </div>
         </div>
+        <!-- RIGHT -->
+        <div class="dash-right">
+          <div class="dash-label">Скачать пакет</div>
+          <div class="export-item">
+            <div class="export-icon export-pdf">PDF</div>
+            <div class="export-info">
+              <div class="export-name">Резюме.pdf</div>
+              <div class="export-size">ATS-совместимый · 48 КБ</div>
+            </div>
+            <div class="export-down">↓</div>
+          </div>
+          <div class="export-item">
+            <div class="export-icon export-docx">DOC</div>
+            <div class="export-info">
+              <div class="export-name">Резюме.docx</div>
+              <div class="export-size">Редактируемый · 32 КБ</div>
+            </div>
+            <div class="export-down">↓</div>
+          </div>
+          <div class="export-item">
+            <div class="export-icon export-hh">HH</div>
+            <div class="export-info">
+              <div class="export-name">HeadHunter</div>
+              <div class="export-size">Формат HH.ru</div>
+            </div>
+            <div class="export-down">↓</div>
+          </div>
+          <div style="margin-top:20px;">
+            <div class="dash-label">История откликов</div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:11px;">
+                <div style="font-weight:700;color:var(--ink);">Яндекс · Frontend</div>
+                <div style="color:var(--ink-60);margin-top:2px;">2 дня назад · 96%</div>
+              </div>
+              <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:11px;">
+                <div style="font-weight:700;color:var(--ink);">VK · React Dev</div>
+                <div style="color:var(--ink-60);margin-top:2px;">4 дня назад · 91%</div>
+              </div>
+              <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:11px;">
+                <div style="font-weight:700;color:var(--ink);">Сбер · Web</div>
+                <div style="color:var(--ink-60);margin-top:2px;">1 неделю назад · 88%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-</div>
+  </div>
+</section>
 
+<!-- FOOTER -->
 <footer>
-    <p><strong>Лысак Алина Максимовна</strong> — Автор и руководитель проекта<br>
-    Студентка 3 курса КубГТУ. Разработано специально для конкурса «Студенческий стартап».</p>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">✦ Мастер<span>Резюме</span></div>
+        <div class="footer-tagline">ИИ-сервис адаптации резюме для студентов и молодых специалистов России.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Продукт</div>
+        <ul class="footer-links">
+          <li><a href="#how">Как работает</a></li>
+          <li><a href="#features">Возможности</a></li>
+          <li><a href="#pricing">Тарифы</a></li>
+          <li><a href="#dashboard">Демо</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Поддержка</div>
+        <ul class="footer-links">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Связаться с нами</a></li>
+          <li><a href="#">Telegram-канал</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Правовая информация</div>
+        <ul class="footer-links">
+          <li><a href="#">Политика конфиденциальности</a></li>
+          <li><a href="#">Условия использования</a></li>
+          <li><a href="#">Оферта</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 МастерРезюме. Все права защищены.</div>
+      <div style="font-size:12px;">Сделано с ❤️ для студентов России</div>
+    </div>
+  </div>
 </footer>
 
+<!-- PROFILE SECTION -->
+<section id="profile" style="padding:100px 48px;background:var(--off);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-tag">Личный кабинет</div>
+    <h2 class="section-title">Мой профиль</h2>
+
+    <div style="display:grid;grid-template-columns:320px 1fr;gap:28px;margin-top:48px;">
+
+      <!-- LEFT COLUMN -->
+      <div style="display:flex;flex-direction:column;gap:20px;">
+
+        <!-- Profile card -->
+        <div style="background:var(--white);border:1px solid var(--border-strong);border-radius:var(--radius-lg);overflow:hidden;">
+          <div style="height:80px;background:linear-gradient(135deg,var(--indigo),var(--violet));"></div>
+          <div style="padding:0 24px 24px;margin-top:-36px;">
+            <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),var(--violet));border:4px solid var(--white);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:var(--white);margin-bottom:12px;">АИ</div>
+            <div style="font-size:18px;font-weight:800;">Алексей Иванов</div>
+            <div style="font-size:13px;color:var(--ink-60);margin-top:2px;">Frontend Developer · Junior</div>
+            <div style="font-size:12px;color:var(--ink-60);margin-top:4px;">📍 Москва · alex.ivanov@mail.ru</div>
+            <div style="margin-top:14px;display:flex;gap:8px;">
+              <span style="font-size:11px;padding:4px 12px;border-radius:100px;background:var(--violet-pale);color:var(--violet);font-weight:700;border:1px solid rgba(124,58,237,0.2);">✦ Месячный план</span>
+              <span style="font-size:11px;padding:4px 12px;border-radius:100px;background:var(--green-pale);color:var(--green);font-weight:700;border:1px solid rgba(15,172,114,0.2);">● Активен</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-30);margin-bottom:14px;">Статистика</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:var(--ink-60);">Адаптаций всего</span>
+              <span style="font-size:16px;font-weight:800;color:var(--indigo);">24</span>
+            </div>
+            <div style="height:1px;background:var(--border);"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:var(--ink-60);">Средний ATS-счёт</span>
+              <span style="font-size:16px;font-weight:800;color:var(--indigo);">91%</span>
+            </div>
+            <div style="height:1px;background:var(--border);"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:var(--ink-60);">Приглашений получено</span>
+              <span style="font-size:16px;font-weight:800;color:var(--green);">7</span>
+            </div>
+            <div style="height:1px;background:var(--border);"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;color:var(--ink-60);">На сервисе с</span>
+              <span style="font-size:13px;font-weight:700;">Март 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subscription card -->
+        <div style="background:linear-gradient(135deg,var(--indigo),var(--violet));border-radius:var(--radius-lg);padding:22px;color:var(--white);">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-bottom:8px;">Текущий тариф</div>
+          <div style="font-size:20px;font-weight:800;margin-bottom:4px;">Месячный</div>
+          <div style="font-size:13px;opacity:.75;margin-bottom:16px;">Действует до 18 июня 2025</div>
+          <div style="background:rgba(255,255,255,0.15);border-radius:8px;padding:10px 14px;font-size:13px;display:flex;justify-content:space-between;align-items:center;">
+            <span>Осталось дней</span>
+            <span style="font-weight:800;font-size:18px;">28</span>
+          </div>
+          <button style="width:100%;margin-top:12px;padding:10px;border-radius:8px;background:rgba(255,255,255,0.2);border:1.5px solid rgba(255,255,255,0.35);color:var(--white);font-size:13px;font-weight:700;cursor:pointer;font-family:'Manrope',sans-serif;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,0.30)'" onmouseout="this.style.background='rgba(255,255,255,0.20)'">Продлить подписку</button>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div style="display:flex;flex-direction:column;gap:20px;">
+
+        <!-- Tabs -->
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;">
+          <div style="display:flex;border-bottom:1px solid var(--border);" id="profileTabs">
+            <button class="prof-tab active" onclick="switchTab('info')">Личные данные</button>
+            <button class="prof-tab" onclick="switchTab('docs')">Мои документы</button>
+            <button class="prof-tab" onclick="switchTab('history')">История откликов</button>
+            <button class="prof-tab" onclick="switchTab('cloud')">Облако</button>
+          </div>
+
+          <!-- Tab: info -->
+          <div id="tab-info" class="tab-content" style="padding:28px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+              <div>
+                <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-30);display:block;margin-bottom:6px;">Имя</label>
+                <input style="width:100%;border:1.5px solid var(--border-strong);border-radius:8px;padding:10px 14px;font-size:14px;font-family:'Manrope',sans-serif;color:var(--ink);" value="Алексей">
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-30);display:block;margin-bottom:6px;">Фамилия</label>
+                <input style="width:100%;border:1.5px solid var(--border-strong);border-radius:8px;padding:10px 14px;font-size:14px;font-family:'Manrope',sans-serif;color:var(--ink);" value="Иванов">
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-30);display:block;margin-bottom:6px;">Email</label>
+                <input style="width:100%;border:1.5px solid var(--border-strong);border-radius:8px;padding:10px 14px;font-size:14px;font-family:'Manrope',sans-serif;color:var(--ink);" value="alex.ivanov@mail.ru">
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-30);display:block;margin-bottom:6px;">Город</label>
+                <input style="width:100%;border:1.5px solid var(--border-strong);border-radius:8px;padding:10px 14px;font-size:14px;font-family:'Manrope',sans-serif;color:var(--ink);" value="Москва">
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-30);display:block;margin-bottom:6px;">Специальность</label>
+                <input style="width:100%;border:1.5px solid var(--border-strong);border-radius:8px;padding:10px 14px;font-size:14px;font-family:'Manrope',sans-serif;color:var(--ink);" value="Frontend Developer">
+              </div>
+              <div>
+                <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-30);display:block;margin-bottom:6px;">Уровень</label>
+                <select style="width:100%;border:1.5px solid var(--border-strong);border-radius:8px;padding:10px 14px;font-size:14px;font-family:'Manrope',sans-serif;color:var(--ink);background:var(--white);">
+                  <option>Junior</option><option>Middle</option><option>Senior</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-bottom:20px;">
+              <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-30);display:block;margin-bottom:6px;">О себе (коротко)</label>
+              <textarea style="width:100%;border:1.5px solid var(--border-strong);border-radius:8px;padding:10px 14px;font-size:14px;font-family:'Manrope',sans-serif;color:var(--ink);min-height:80px;resize:vertical;">Студент 4 курса МГТУ им. Баумана, специализация — веб-разработка. Ищу первую работу в сфере frontend.</textarea>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button style="padding:10px 24px;border-radius:8px;font-size:14px;font-weight:700;border:none;color:var(--white);background:linear-gradient(135deg,var(--indigo),var(--violet));cursor:pointer;font-family:'Manrope',sans-serif;">Сохранить изменения</button>
+              <button style="padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;border:1.5px solid var(--border-strong);color:var(--ink-60);background:transparent;cursor:pointer;font-family:'Manrope',sans-serif;">Отмена</button>
+            </div>
+          </div>
+
+          <!-- Tab: docs -->
+          <div id="tab-docs" class="tab-content" style="display:none;padding:28px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+              <div style="font-size:15px;font-weight:700;">Базовые резюме</div>
+              <button style="padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;border:none;color:var(--white);background:linear-gradient(135deg,var(--indigo),var(--violet));cursor:pointer;font-family:'Manrope',sans-serif;">+ Загрузить</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px;">
+              <div style="background:var(--off);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;display:flex;align-items:center;gap:14px;">
+                <div style="width:36px;height:36px;border-radius:8px;background:#E03D3D;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--white);">PDF</div>
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:700;">резюме_основное_2025.pdf</div>
+                  <div style="font-size:11px;color:var(--ink-60);">Загружено 15 марта · 68 КБ</div>
+                </div>
+                <span style="font-size:11px;padding:3px 10px;border-radius:100px;background:var(--green-pale);color:var(--green);font-weight:700;">Основное</span>
+                <span style="color:var(--ink-30);cursor:pointer;font-size:18px;">↓</span>
+              </div>
+              <div style="background:var(--off);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;display:flex;align-items:center;gap:14px;">
+                <div style="width:36px;height:36px;border-radius:8px;background:var(--indigo);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--white);">DOC</div>
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:700;">резюме_draft_v2.docx</div>
+                  <div style="font-size:11px;color:var(--ink-60);">Загружено 2 апреля · 45 КБ</div>
+                </div>
+                <span style="font-size:11px;padding:3px 10px;border-radius:100px;background:var(--ink-10);color:var(--ink-60);font-weight:700;">Черновик</span>
+                <span style="color:var(--ink-30);cursor:pointer;font-size:18px;">↓</span>
+              </div>
+            </div>
+            <div style="font-size:15px;font-weight:700;margin-bottom:16px;">Сертификаты и дипломы</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="background:var(--off);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;display:flex;align-items:center;gap:14px;">
+                <div style="font-size:24px;">🎓</div>
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:700;">Диплом МГТУ им. Баумана</div>
+                  <div style="font-size:11px;color:var(--ink-60);">Информатика и вычислительная техника · 2025</div>
+                </div>
+                <span style="color:var(--ink-30);cursor:pointer;font-size:18px;">↓</span>
+              </div>
+              <div style="background:var(--off);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;display:flex;align-items:center;gap:14px;">
+                <div style="font-size:24px;">📜</div>
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:700;">React — Яндекс Практикум</div>
+                  <div style="font-size:11px;color:var(--ink-60);">Курс завершён · Январь 2025</div>
+                </div>
+                <span style="color:var(--ink-30);cursor:pointer;font-size:18px;">↓</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: history -->
+          <div id="tab-history" class="tab-content" style="display:none;padding:28px;">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="background:var(--off);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                  <div>
+                    <div style="font-size:14px;font-weight:700;">Яндекс — Frontend Developer</div>
+                    <div style="font-size:12px;color:var(--ink-60);margin-top:3px;">Адаптировано 19 мая 2025 · 2 документа</div>
+                  </div>
+                  <span style="font-size:13px;font-weight:800;color:var(--indigo);">96%</span>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:10px;">
+                  <span class="kw-tag kw-match" style="font-size:10px;">React</span>
+                  <span class="kw-tag kw-new" style="font-size:10px;">Next.js</span>
+                  <span class="kw-tag kw-match" style="font-size:10px;">TypeScript</span>
+                  <span style="font-size:11px;padding:3px 10px;border-radius:6px;background:var(--amber-pale);color:var(--amber);font-weight:700;border:1px solid rgba(217,119,6,0.2);">⏳ Ожидание ответа</span>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:12px;">
+                  <button style="padding:6px 14px;border-radius:6px;font-size:12px;font-weight:700;border:1.5px solid var(--border-strong);color:var(--indigo);background:transparent;cursor:pointer;font-family:'Manrope',sans-serif;">↓ Скачать PDF</button>
+                  <button style="padding:6px 14px;border-radius:6px;font-size:12px;font-weight:700;border:1.5px solid var(--border-strong);color:var(--indigo);background:transparent;cursor:pointer;font-family:'Manrope',sans-serif;">↓ Скачать DOCX</button>
+                </div>
+              </div>
+              <div style="background:var(--off);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                  <div>
+                    <div style="font-size:14px;font-weight:700;">VK — React Developer</div>
+                    <div style="font-size:12px;color:var(--ink-60);margin-top:3px;">Адаптировано 17 мая 2025 · 2 документа</div>
+                  </div>
+                  <span style="font-size:13px;font-weight:800;color:var(--indigo);">91%</span>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:10px;">
+                  <span class="kw-tag kw-match" style="font-size:10px;">React</span>
+                  <span class="kw-tag kw-match" style="font-size:10px;">Redux</span>
+                  <span class="kw-tag kw-neutral" style="font-size:10px;">Node.js</span>
+                  <span style="font-size:11px;padding:3px 10px;border-radius:6px;background:var(--green-pale);color:var(--green);font-weight:700;border:1px solid rgba(15,172,114,0.2);">✓ Приглашение!</span>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:12px;">
+                  <button style="padding:6px 14px;border-radius:6px;font-size:12px;font-weight:700;border:1.5px solid var(--border-strong);color:var(--indigo);background:transparent;cursor:pointer;font-family:'Manrope',sans-serif;">↓ Скачать PDF</button>
+                  <button style="padding:6px 14px;border-radius:6px;font-size:12px;font-weight:700;border:1.5px solid var(--border-strong);color:var(--indigo);background:transparent;cursor:pointer;font-family:'Manrope',sans-serif;">↓ Скачать DOCX</button>
+                </div>
+              </div>
+              <div style="background:var(--off);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                  <div>
+                    <div style="font-size:14px;font-weight:700;">Сбер — Web-разработчик</div>
+                    <div style="font-size:12px;color:var(--ink-60);margin-top:3px;">Адаптировано 12 мая 2025 · 2 документа</div>
+                  </div>
+                  <span style="font-size:13px;font-weight:800;color:var(--indigo);">88%</span>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:10px;">
+                  <span class="kw-tag kw-match" style="font-size:10px;">JavaScript</span>
+                  <span class="kw-tag kw-new" style="font-size:10px;">Vue.js</span>
+                  <span style="font-size:11px;padding:3px 10px;border-radius:6px;background:var(--red-pale);color:var(--red);font-weight:700;border:1px solid rgba(220,38,38,0.2);">✕ Отказ</span>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:12px;">
+                  <button style="padding:6px 14px;border-radius:6px;font-size:12px;font-weight:700;border:1.5px solid var(--border-strong);color:var(--indigo);background:transparent;cursor:pointer;font-family:'Manrope',sans-serif;">↓ Скачать PDF</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab: cloud -->
+          <div id="tab-cloud" class="tab-content" style="display:none;padding:28px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <div style="background:var(--off);border:1.5px solid var(--border-strong);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='#7C3AED';this.style.background='var(--violet-pale)'" onmouseout="this.style.borderColor='var(--border-strong)';this.style.background='var(--off)'">
+                <div style="font-size:28px;margin-bottom:10px;">☁️</div>
+                <div style="font-size:14px;font-weight:700;margin-bottom:4px;">Яндекс Диск</div>
+                <div style="font-size:12px;color:var(--ink-60);">Синхронизировано · 12 файлов</div>
+                <span style="display:inline-block;margin-top:10px;font-size:11px;padding:3px 10px;border-radius:100px;background:var(--green-pale);color:var(--green);font-weight:700;">● Подключено</span>
+              </div>
+              <div style="background:var(--off);border:1.5px solid var(--border-strong);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='#7C3AED';this.style.background='var(--violet-pale)'" onmouseout="this.style.borderColor='var(--border-strong)';this.style.background='var(--off)'">
+                <div style="font-size:28px;margin-bottom:10px;">📧</div>
+                <div style="font-size:14px;font-weight:700;margin-bottom:4px;">Облако Mail.ru</div>
+                <div style="font-size:12px;color:var(--ink-60);">Не подключено</div>
+                <span style="display:inline-block;margin-top:10px;font-size:11px;padding:3px 10px;border-radius:100px;background:var(--ink-10);color:var(--ink-60);font-weight:700;">Подключить →</span>
+              </div>
+            </div>
+            <div style="margin-top:20px;background:var(--off);border:1px solid var(--border);border-radius:var(--radius);padding:16px;">
+              <div style="font-size:12px;font-weight:700;color:var(--ink-60);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em;">Последние файлы из Яндекс Диска</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px;"><span>📄</span><span style="flex:1;">сертификат_react.pdf</span><span style="color:var(--ink-30);font-size:11px;">3.2 МБ</span></div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px;"><span>🎓</span><span style="flex:1;">диплом_бакалавра_скан.pdf</span><span style="color:var(--ink-30);font-size:11px;">8.1 МБ</span></div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px;"><span>📋</span><span style="flex:1;">портфолио_проектов.docx</span><span style="color:var(--ink-30);font-size:11px;">1.4 МБ</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .prof-tab {
+    padding: 14px 20px; font-size: 13px; font-weight: 600;
+    border: none; background: transparent; cursor: pointer;
+    color: var(--ink-60); border-bottom: 2px solid transparent;
+    font-family: 'Manrope', sans-serif; transition: all .15s;
+  }
+  .prof-tab:hover { color: var(--indigo); }
+  .prof-tab.active { color: var(--indigo); border-bottom-color: var(--violet); font-weight: 700; }
+  .tab-content { display: block; }
+  .kw-tag { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px; }
+  .kw-match { background: rgba(15,172,114,0.12); color: var(--green); border: 1px solid rgba(15,172,114,0.25); }
+  .kw-new { background: rgba(124,58,237,0.10); color: var(--violet); border: 1px solid rgba(124,58,237,0.22); }
+  .kw-neutral { background: var(--ink-10); color: var(--ink-60); border: 1px solid transparent; }
+</style>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  function toggleDropdown() {
+    document.getElementById('userDropdown').classList.toggle('open');
+  }
+  function closeDropdown() {
+    document.getElementById('userDropdown').classList.remove('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!document.getElementById('userMenu').contains(e.target)) closeDropdown();
+  });
+
+  function switchTab(name) {
+    document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+    document.querySelectorAll('.prof-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + name).style.display = 'block';
+    event.currentTarget.classList.add('active');
+  }
+
+  // Animate stats on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.style.opacity = '1';
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.stat-card, .feat-card, .price-card, .step-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity .5s ease';
+    observer.observe(el);
+  });
+</script>
 </body>
 </html>
